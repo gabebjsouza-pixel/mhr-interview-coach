@@ -116,11 +116,7 @@ Provide a candid, measurable scorecard with NO grade inflation:
 4. Top 2-3 Skeptical Hiring Manager Doubts
 5. Upgraded Rewrite using ONLY facts the student provided (use [brackets] instead of inventing metrics).
 """
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt,
-        )
-
+     response = generate_with_retry(client, contents)
         return {
             "metrics": metrics,
             "transcript": transcript,
