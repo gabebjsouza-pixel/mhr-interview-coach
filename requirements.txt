@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+librosa
+numpy
+openai-whisper
+google-genai
