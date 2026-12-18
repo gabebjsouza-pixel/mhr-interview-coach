@@ -79,7 +79,7 @@
         formData.append("question", document.getElementById("question").value);
 
         try {
-          const res = await fetch("/evaluate", { method: "POST", body: formData });
+          const res = await fetch("/evaluate", ...
           const data = await res.json();
           showResults(data);
           statusEl.textContent = "Done!";
