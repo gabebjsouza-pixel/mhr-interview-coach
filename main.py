@@ -1,6 +1,7 @@
 import os
 import subprocess
 import tempfile
+import time
 import numpy as np
 import librosa
 import whisper
@@ -8,6 +9,7 @@ from fastapi import FastAPI, UploadFile, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from google import genai
+from google.genai import errors
 
 app = FastAPI()
 
@@ -22,6 +24,25 @@ print("Loading Whisper 'tiny' model...")
 whisper_model = whisper.load_model("tiny")
 client = genai.Client()
 print("Ready!")
+
+
+def generate_with_retry(
+    client,
+    contents,
+    models=("gemini-2.5-flash", "gemini-2.5-flash-lite"),
+):
+    last_err = None
+    for m in models:
+        for _ in range(2):
+            try:
+                return client.models.generate_content(model=m, contents=contents)
+            except errors.ServerError as e:
+                last_err = e
+                if e.code == 503:
+                    time.sleep(2)
+                    continue
+                raise
+    raise last_err
 
 
 def analyze_acoustics(file_path: str) -> dict:
@@ -116,7 +137,7 @@ Provide a candid, measurable scorecard with NO grade inflation:
 4. Top 2-3 Skeptical Hiring Manager Doubts
 5. Upgraded Rewrite using ONLY facts the student provided (use [brackets] instead of inventing metrics).
 """
-     response = generate_with_retry(client, contents)
+        response = generate_with_retry(client, prompt)
         return {
             "metrics": metrics,
             "transcript": transcript,
