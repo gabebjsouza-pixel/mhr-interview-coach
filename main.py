@@ -76,11 +76,6 @@ def analyze_acoustics(file_path: str) -> dict:
 
 
 @app.get("/")
-@app.get("/header.png")
-def serve_header():
-    return FileResponse("header.png")
-def serve_home():
-    return FileResponse("index.html")
 
 
 @app.post("/evaluate")
