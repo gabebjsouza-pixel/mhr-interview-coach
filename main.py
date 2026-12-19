@@ -76,6 +76,8 @@ def analyze_acoustics(file_path: str) -> dict:
 
 
 @app.get("/")
+def serve_home():
+    return FileResponse("index.html")
 
 
 @app.post("/evaluate")
