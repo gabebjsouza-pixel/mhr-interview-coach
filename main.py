@@ -80,6 +80,11 @@ def serve_home():
     return FileResponse("index.html")
 
 
+@app.get("/hr coding.jpeg")
+def serve_header():
+    return FileResponse("hr coding.jpeg")
+
+
 @app.post("/evaluate")
 async def evaluate_answer(
     audio: UploadFile,
